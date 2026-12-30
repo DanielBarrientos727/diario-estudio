@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registra tus sesiones de estudio y mantén tu racha de días consecutivos de aprendizaje.">
+  <title>Diario de Estudio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="contenedor">
+    <header class="encabezado">
+      <h1>Diario de Estudio</h1>
+      <p>Registra tus sesiones y mantén tu racha de aprendizaje día a día.</p>
+    </header>
+
+    <main class="contenido">
+      <div class="panel-superior">
+        <section class="tarjeta tarjeta-racha" aria-labelledby="titulo-racha">
+          <h2 id="titulo-racha" class="racha-titulo">Racha actual</h2>
+          <p class="racha-valor" aria-live="polite">
+            <span id="racha-numero" class="racha-numero">0</span>
+            <span id="racha-etiqueta" class="racha-etiqueta">días consecutivos de estudio</span>
+          </p>
+          <p class="racha-ayuda">Un día cuenta si registras al menos una sesión.</p>
+        </section>
+
+        <section class="tarjeta tarjeta-formulario" aria-labelledby="titulo-formulario">
+          <h2 id="titulo-formulario">Registrar sesión</h2>
+
+          <form id="formulario-sesion" novalidate>
+            <div class="campo">
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" name="fecha" required aria-describedby="error-fecha">
+              <p class="mensaje-error" id="error-fecha" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label for="tema">Tema estudiado</label>
+              <input type="text" id="tema" name="tema" placeholder="Ej.: Funciones en JavaScript" autocomplete="off" required aria-describedby="error-tema">
+              <p class="mensaje-error" id="error-tema" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label for="minutos">Minutos</label>
+              <input type="number" id="minutos" name="minutos" min="1" step="1" inputmode="numeric" placeholder="Ej.: 45" required aria-describedby="error-minutos">
+              <p class="mensaje-error" id="error-minutos" hidden></p>
+            </div>
+
+            <button type="submit" class="boton-guardar">Guardar sesión</button>
+            <p id="mensaje-formulario" class="mensaje-formulario" role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
+      </div>
+
+      <section class="tarjeta tarjeta-historial" aria-labelledby="titulo-historial">
+        <h2 id="titulo-historial">Historial de sesiones</h2>
+        <p id="historial-vacio" class="estado-vacio">Todavía no has registrado sesiones. ¡Empieza hoy tu racha!</p>
+        <ul id="lista-sesiones" class="lista-sesiones" aria-label="Sesiones registradas" hidden></ul>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>Los registros se guardan únicamente en este navegador.</p>
+    </footer>
+  </div>
+</body>
+</html>
